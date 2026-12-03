@@ -1,6 +1,8 @@
 ---
-name: KAGAMI
-description: 3D Character & Cinema Rig suite combining VRoid Studio binary Protobuf/UV/BrushHair customization (.vroid/.vroidcustomitem) with Three.js film cinematography grammar (Dolly Zoom, Orbital Arc, Pedestal, Micro-Breath) and VRM 0.0 vs VRM 1.0 anatomical bone polarity & joint clamp guardrails.
+name: kagami
+description: 3D Character & Cinema Rig suite for VRoid Studio binary Protobuf/UV/BrushHair customization, Three.js film cinematography, VRM 0.0 vs 1.0 bone/joint clamps, and live avatar runtime (VTube Studio / OBS WebSocket). Use when customizing VRoid/VRM characters or rigging character cameras. Do NOT use for generic props/environments (use kura) or TTS/loudness (use sonic).
+license: MIT
+compatibility: Windows/Cross-platform, Three.js / @pixiv/three-vrm, VRoid Studio (.vroid)
 ---
 
 # Kagami — 3D Character & Cinema Rig
@@ -21,6 +23,7 @@ Unites **VRoid binary/UV engineering & NINGYO v2.0 MCP automation** with **film 
 - **VRoid Protobuf & UV Schemas**: [`references/vroid-protobuf-and-uv.md`](references/vroid-protobuf-and-uv.md)
 - **Close-Up Visual Audit & Overlay**: [`references/vroid-closeup-audit.md`](references/vroid-closeup-audit.md)
 - **Film Camera Grammar & VRM 0.0/1.0 Clamps**: [`references/cinematic-camera-and-vrm-clamps.md`](references/cinematic-camera-and-vrm-clamps.md)
+- **Live Avatar Runtime (VTube Studio / OBS) & Mixamo Retargeting**: [`references/live-avatar-and-mixamo.md`](references/live-avatar-and-mixamo.md)
 ---
 
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
@@ -30,9 +33,27 @@ Before delivering any `.vroid` edit or Three.js VRM scene:
 2. Confirm zero inverted knees/elbows (VRM 0.0 vs 1.0 polarity), zero UV clipping, and natural head/neck bounds; fix and re-verify first.
 
 
+## 3-Pillar WebGL Cinema Realism (Anti-"Game HP Jadul" Rules)
+
+Never ship flat-colored, hard-edged Three.js scenes. Enforce all three realism pillars on every 3D environment:
+1. **01 Bahan (Zero Flat Colors):** Every architectural/prop surface (asphalt, concrete, curb, steel, walls, bus panels) MUST carry noise, grime/dirt variation, and roughness/normal variation (Poly Haven PBR maps or procedural multi-frequency canvas noise + roughnessMap). Never use flat uniform `MeshStandardMaterial({ color })` alone.
+2. **02 Cahaya (Real Bounce & Fresnel Soft-Fade — Never Hard-Edged Cones):**
+   - NEVER use raw `ConeGeometry` + `MeshBasicMaterial({ opacity })` for volumetric shafts/headlights (produces fake solid-colored triangle overlays).
+   - Use custom GLSL `ShaderMaterial` combining **view-space Fresnel edge fade** (`pow(abs(dot(normalize(vNormal), normalize(vViewDir))), 2.2)`) × **longitudinal smoothstep fade** so light beams dissolve seamlessly into air.
+   - Pair with **real-time planar mirror reflections (`Reflector`)** under semi-transparent wet-puddle roughness maps + warm/cool ground-bounce `PointLight` fills so light visibly bounces onto roads, curbs, and legs.
+   - Keep face/phone `PointLight` bounce restrained (`<= 0.18`) with `ACESFilmicToneMapping` (`exposure <= 0.90`) so VRM MToon skin never blows out to white.
+3. **03 Kamera (Eye-Level Street Perspective & Smooth Motion):**
+   - Avoid flat orthographic-feeling side-on establishing shots (`nyamping, datar`). Place wide cameras at human eye-level (`1.45–1.65 m`) with a wide cinema lens (`22–28 mm` eq. / `46–54°` FOV) angled down the street toward a vanishing point for real architectural depth.
+   - Use smooth cubic-damped curves (`60 fps` for flagship cinema shorts) and `toneMapped: false` high-res HTML/CSS-rendered PNG + live canvas overlays for readable in-world smartphone screens.
+
 ## Verified Lessons: Three.js VRM Short Films (Halte Hujan)
 - [Floating phone / chin-raised hands / cropped heads] -> [`lockFeetToGround` ran AFTER arm IK, shifting seated actors] -> [Run `lockFeetToGround` + `updateMatrixWorld(true)` first, then IK with targets relative to live chest/hips world positions, then phone, then camera.]
 - [Cuff/fingers covering phone screen in OTS shots] -> [Phone offset along bone-to-head dir] -> [Offset phone along its own screen normal (+Z) and drive camera from phone quaternion (`phoneFrontCam`).]
 - [AAC came out 96 kHz; piano inaudible] -> [`loudnorm` upsamples; raw PD piano ~-31 LUFS] -> [`loudnorm` BGM before ducking, `aresample=48000`, output `-ar 48000`.]
 - [Indonesian TTS mispronounced] -> [Fish Audio s2.1-pro-free] -> [Gemini Live `Zephyr` + faster_whisper check read cleaner.]
+- [Awkward flat-palm umbrella grip / handle drifting off fist] -> [Leaving `rightHand` in T-pose or offsetting prop post-IK] -> [Orient `rightHand` in world space (`thumb=+Y`, fingers forward, palm inward), curl fingers tightly, and snap grip strictly to curled palm center (`avg(IndexProx, LittleProx) -> MiddleInter`) with zero post-offset.]
+- [Blurry translucent vertical bar crossing camera in 3D rain] -> [Instanced rain cylinder passing `<0.65m` from lens] -> [Cull raindrop instances within `distCam < 0.72m` of active camera position.]
+- [Subtitles colliding with Shorts/Reels/TikTok bottom UI] -> [`bottom: 12–15%` covered by username/caption] -> [Place vertical 9:16 subtitles at `bottom: 24%–26%` with generous word spacing (`gap: 10px 20px`).]
+- [Dynamic parametric 3D mesh (e.g. umbrella canopy) vanishing mid-scene while ribs stay visible] -> [Three.js `frustumCulled=true` uses zero-radius frame-0 bounding sphere] -> [Set `frustumCulled = false` on all dynamic prop meshes AND call `computeBoundingSphere()` after vertex updates.]
+- [Robotic looping clap / cuff covering two-hand phone macro] -> [Blending looping `talk_gestures.vrma` under IK or placing wrists flush with phone front] -> [Use direct procedural pose+IK without conflicting VRMA clips, and place phone wrists behind bottom corners (`-pNorm * 0.044, -pUp * 0.072`) so thumbs frame screen cleanly without blocking text.]
 - Always `--precheck` PNGs of every shot via read_file before full render.
