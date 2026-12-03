@@ -46,7 +46,9 @@ git clone https://github.com/triwahyu45/KAGAMI.git ~/.claude/skills/KAGAMI
 - `references/vroid-protobuf-and-uv.md` — `v1model/data.bin` Protobuf, `BrushHair`, & UV islands
 - `references/vroid-closeup-audit.md` — `vroid-studio` MCP camera calibration & audit
 - `references/cinematic-camera-and-vrm-clamps.md` — Film camera grammar & VRM 0.0/1.0 bone clamps
+- `references/live-avatar-and-mixamo.md` — VTube Studio / OBS WebSocket & Mixamo `.fbx` retargeting
+- `references/web-anime-vrm-rig.md` — Zero-install full-web 60fps cel-shaded VRM rig & WebCodecs MP4 export
 
 ## When to Trigger / Search Keywords
 
-`kagami`, `vroid`, `.vroid`, `.vroidcustomitem`, `.vrm`, `threejs vrm`, `vrm bone clamp`, `dolly zoom`, `brushhair`, `uv island`
+`kagami`, `vroid`, `.vroid`, `.vroidcustomitem`, `.vrm`, `threejs vrm`, `vrm bone clamp`, `dolly zoom`, `brushhair`, `uv island`, `web vrm anime`, `cel shader vrm`, `webcodecs mp4`

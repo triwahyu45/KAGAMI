@@ -1,6 +1,6 @@
 ---
 name: kagami
-description: 3D Character & Cinema Rig suite for VRoid Studio binary Protobuf/UV/BrushHair customization, Three.js film cinematography, VRM 0.0 vs 1.0 bone/joint clamps, and live avatar runtime (VTube Studio / OBS WebSocket). Use when customizing VRoid/VRM characters or rigging character cameras. Do NOT use for generic props/environments (use kura) or TTS/loudness (use sonic).
+description: 3D Character & Cinema Rig suite for VRoid Studio binary Protobuf/UV/BrushHair customization, Three.js film cinematography, zero-install full-web 60fps cel-shaded VRM browser rigs (WebCodecs MP4), VRM 0.0 vs 1.0 bone/joint clamps, and live avatar runtime (VTube Studio / OBS WebSocket). Use when customizing VRoid/VRM characters, building 3D browser anime rigs, or rigging character cameras. Do NOT use for generic props/environments (use kura) or TTS/loudness (use sonic).
 license: MIT
 compatibility: Windows/Cross-platform, Three.js / @pixiv/three-vrm, VRoid Studio (.vroid)
 ---
@@ -24,6 +24,7 @@ Unites **VRoid binary/UV engineering & NINGYO v2.0 MCP automation** with **film 
 - **Close-Up Visual Audit & Overlay**: [`references/vroid-closeup-audit.md`](references/vroid-closeup-audit.md)
 - **Film Camera Grammar & VRM 0.0/1.0 Clamps**: [`references/cinematic-camera-and-vrm-clamps.md`](references/cinematic-camera-and-vrm-clamps.md)
 - **Live Avatar Runtime (VTube Studio / OBS) & Mixamo Retargeting**: [`references/live-avatar-and-mixamo.md`](references/live-avatar-and-mixamo.md)
+- **Zero-Install Full-Web 60fps Cel-Shaded VRM Rig (WebCodecs MP4)**: [`references/web-anime-vrm-rig.md`](references/web-anime-vrm-rig.md) *(single-HTML `importmap` Three.js + `@pixiv/three-vrm`, warm sepia inverted-hull outlines, 2-tone `MToonMaterial` cel ramp, fixed-substep springs, & direct browser MP4 export; for pure 2D/2.5D Bezier puppets use `STUDIO`)*
 ---
 
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
