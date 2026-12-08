@@ -1,0 +1,46 @@
+{
+  "skill_name": "kagami",
+  "version": "1.0",
+  "evals": [
+    {
+      "id": 1,
+      "type": "positive",
+      "prompt": "Kustomisasi karakter avatar .vroid di VRoid Studio lewat Protobuf/UV/BrushHair atau NINGYO v2.0 MCP (export_vrm, expression_set, texture_import_layer, accessory_add).",
+      "expected_trigger": "kagami"
+    },
+    {
+      "id": 2,
+      "type": "positive",
+      "prompt": "Bangun rig browser anime cel-shaded VRM 60fps di Three.js (@pixiv/three-vrm) dengan clamp tulang anatomi VRM 0.0 vs 1.0 agar lutut/siku tidak terbalik dan export MP4 via WebCodecs.",
+      "expected_trigger": "kagami"
+    },
+    {
+      "id": 3,
+      "type": "positive",
+      "prompt": "Hubungkan runtime avatar VTuber 3D ke VTube Studio / OBS WebSocket serta atur kamera sinematografi close-up audit wajah karakter.",
+      "expected_trigger": "kagami"
+    },
+    {
+      "id": 4,
+      "type": "negative",
+      "prompt": "Cari aset prop meja dan gedung 3D CC0 dari Poly Haven / Sketchfab lalu kompres GLB-nya memakai gltf-transform.",
+      "expected_alternatives": [
+        "kura"
+      ]
+    },
+    {
+      "id": 5,
+      "type": "negative",
+      "prompt": "Generate suara TTS Bahasa Indonesia untuk karakter dan normalisasi loudness ke -14 LUFS.",
+      "expected_alternatives": [
+        "sonic"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "task",
+      "prompt": "Sebutkan cara meluncurkan VRoid Studio secara visible untuk NINGYO MCP serta tujuan clamp tulang VRM 0.0 vs 1.0 di KAGAMI.",
+      "expected_output": "Meluncurkan VRoid visibly via scripts/ningyo_launcher.py launch (steam.exe -applaunch 1486350) agar MainWindowHandle tetap interaktif dan plugin NINGYO (127.0.0.1:17891/mcp) aktif, serta menerapkan batas rotasi tulang anatomi VRM 0.0/1.0 supaya lutut dan siku karakter tidak menekuk terbalik."
+    }
+  ]
+}

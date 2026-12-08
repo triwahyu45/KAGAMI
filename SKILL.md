@@ -1,6 +1,6 @@
 ---
 name: kagami
-description: 3D Character & Cinema Rig suite for VRoid Studio binary Protobuf/UV/BrushHair customization, Three.js film cinematography, zero-install full-web 60fps cel-shaded VRM browser rigs (WebCodecs MP4), VRM 0.0 vs 1.0 bone/joint clamps, and live avatar runtime (VTube Studio / OBS WebSocket). Use when customizing VRoid/VRM characters, building 3D browser anime rigs, or rigging character cameras. Do NOT use for generic props/environments (use kura) or TTS/loudness (use sonic).
+description: "PRIMARY VRoid Studio (.vroid) & VRM 3D Character/VTuber Rig suite (Protobuf/UV/BrushHair, NINGYO v2.0 MCP, Three.js 60fps cel-shaded VRM 0.0/1.0 rigs, WebCodecs MP4, VTube Studio/OBS). NOT for 3D props/environments (kura) or TTS/loudness (sonic)."
 license: MIT
 compatibility: Windows/Cross-platform, Three.js / @pixiv/three-vrm, VRoid Studio (.vroid)
 ---
