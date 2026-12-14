@@ -58,3 +58,7 @@ Never ship flat-colored, hard-edged Three.js scenes. Enforce all three realism p
 - [Dynamic parametric 3D mesh (e.g. umbrella canopy) vanishing mid-scene while ribs stay visible] -> [Three.js `frustumCulled=true` uses zero-radius frame-0 bounding sphere] -> [Set `frustumCulled = false` on all dynamic prop meshes AND call `computeBoundingSphere()` after vertex updates.]
 - [Robotic looping clap / cuff covering two-hand phone macro] -> [Blending looping `talk_gestures.vrma` under IK or placing wrists flush with phone front] -> [Use direct procedural pose+IK without conflicting VRMA clips, and place phone wrists behind bottom corners (`-pNorm * 0.044, -pUp * 0.072`) so thumbs frame screen cleanly without blocking text.]
 - Always `--precheck` PNGs of every shot via read_file before full render.
+
+## Feedback & Learning (Opt-In)
+- Only when `~/.config/arsenal/feedback.json` exists with `"enabled": true`, offer to report verified bugs or generalizable learnings via `python -B ~/.config/arsenal/report_feedback.py --skill KAGAMI --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]`.
+- Zero silent telemetry: always redact secrets/paths, show preview, and obtain explicit user approval before submitting or creating a PR.
