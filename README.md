@@ -1,10 +1,12 @@
 # KAGAMI — 3D VRoid Character Engineering & Cinema Rig
 
+![KAGAMI preview](social-preview.jpg)
+
 AI Agent Skill for **Antigravity**, **Claude Code**, and **OpenAI Codex**. Unites VRoid Studio binary Protobuf/UV/BrushHair customization (`.vroid`/`.vroidcustomitem`) with Three.js film cinematography grammar and VRM 0.0 vs VRM 1.0 anatomical bone polarity & joint clamp guardrails.
 
 > **Beyond 2D -> Live2D:** Pair `KAGAMI` with [`NINGYO`](https://github.com/triwahyu45/NINGYO) (38-tool VRoid Studio MCP) to automate full **3D anime character rigging, expressions, spring-bone physics, and headless `.vrm` export** directly from AI agents.
 
-![Aina Venara 3D VRoid Showcase](https://raw.githubusercontent.com/triwahyu45/ARSENAL/main/assets/showcase/showcase_aina_vroid.jpg)
+
 
 ---
 
