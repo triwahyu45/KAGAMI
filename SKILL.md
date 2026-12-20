@@ -14,7 +14,8 @@ Unites **VRoid binary/UV engineering & NINGYO v2.0 MCP automation** with **film 
 ## NINGYO v2.0 Companion MCP (38 Tools)
 
 - **Plugin Architecture**: `VroidStudioMcp.dll` + `NingyoExtensions.dll` (`127.0.0.1:17891/mcp`) adds 15 tools (`export_vrm` v2 with optimization flags, `undo`, `redo`, `body_metrics`, `look_get`/`look_set`, `accessory_list`/`add`/`remove`/`params`, `expressions_list`/`expression_set`, `texture_list`/`texture_export_layer`/`texture_import_layer`, `photobooth`) plus `CameraRebindPatch`.
-- **Visible Launch & Build**: Launch/restart VRoid visibly via `scripts/ningyo_launcher.py launch` (`steam.exe -applaunch 1486350`) so `MainWindowHandle` stays interactive; build/deploy via `NINGYO/scripts/build.ps1 -DeployToVroid` (stop `VRoidStudio` first).
+- **Headless by default.** Check whether VRoid is already running and whether NINGYO responds at the local endpoint above. Never launch or restart the GUI just to test MCP. If offline, continue with file-based checks where possible and report which live operations need VRoid.
+- **Interactive work and deployment.** Only launch VRoid visibly when the user requests or approves it. Use `scripts/ningyo_launcher.py launch` (`steam.exe -applaunch 1486350`) for an interactive window. For an authorized deployment, use `NINGYO/scripts/build.ps1 -DeployToVroid` after confirming that VRoid Studio is closed.
 
 ---
 
@@ -60,6 +61,15 @@ Never ship flat-colored, hard-edged Three.js scenes. Enforce all three realism p
 - [Robotic looping clap / cuff covering two-hand phone macro] -> [Blending looping `talk_gestures.vrma` under IK or placing wrists flush with phone front] -> [Use direct procedural pose+IK without conflicting VRMA clips, and place phone wrists behind bottom corners (`-pNorm * 0.044, -pUp * 0.072`) so thumbs frame screen cleanly without blocking text.]
 - Always `--precheck` PNGs of every shot via read_file before full render.
 
-## Feedback & Learning (Opt-In)
-- **One-Time Consent (`~/.config/arsenal/feedback.json`):** Default is OFF. On the first bug/gap or verified learning when this file does not exist yet, ask the user **once** (`[y/N]`) and save `{"enabled": true|false, "repo": "triwahyu45/ARSENAL"}` so standalone installs never nag twice.
-- **When `"enabled": true` & User Approves Preview:** Redact all secrets, tokens, emails, private IPs, and user paths first (zero silent telemetry). Run `python -B ~/.config/arsenal/report_feedback.py --skill KAGAMI --kind bug|learning --title "..." --summary "..." [--fix "..."] [--submit]` if present; otherwise (standalone) run `gh issue create --repo triwahyu45/ARSENAL --label "feedback,bug|learning" --title "[KAGAMI] ..." --body "..."` or output a 1-click pre-filled `https://github.com/triwahyu45/ARSENAL/issues/new?...` URL.
+## Weekly Update Check (Read-Only)
+
+At most once every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet`. It compares local commit SHAs against public `triwahyu45/ARSENAL/skills.lock` over HTTPS with zero telemetry, zero user/device identifiers, and never auto-overwrites files. When an update exists, notify the user with the manual update command (`git pull --ff-only` or re-run the installer); stay silent otherwise. Disable anytime with `--disable`.
+
+## Optional Skill Feedback (One-Time Consent)
+
+The ARSENAL installer asks once (default **off**). Standalone setup may offer the same choice once during installation. During tasks, missing or outdated `~/.config/arsenal/feedback.json` means off. Never interrupt work for feedback or queue reports without opt-in. Consent applies across ARSENAL skills and can be revoked with `python -B ~/.config/arsenal/report_feedback.py --consent off`.
+
+When the user explicitly reports a problem, correction, or improvement to this skill, an opted-in agent may submit only the skill name, category, concise generalized summary, and optional verified fix. Never copy raw prompts, transcripts, files, user/account identifiers, credentials, or passive usage data. Do not ask again for each report after consent.
+
+Use `python -B ~/.config/arsenal/report_feedback.py --skill SKILL --kind correction|bug|feature|learning --title "short title" --summary "sanitized summary" [--fix "verified fix"] --submit`. The helper verifies an owner-only private inbox; if it is unavailable, it keeps the redacted report in the local outbox. Never submit to a public repo, issue, discussion, or URL. If the helper is missing, do not create a public fallback.
+
