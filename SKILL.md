@@ -61,6 +61,8 @@ Never ship flat-colored, hard-edged Three.js scenes. Enforce all three realism p
 - [Robotic looping clap / cuff covering two-hand phone macro] -> [Blending looping `talk_gestures.vrma` under IK or placing wrists flush with phone front] -> [Use direct procedural pose+IK without conflicting VRMA clips, and place phone wrists behind bottom corners (`-pNorm * 0.044, -pUp * 0.072`) so thumbs frame screen cleanly without blocking text.]
 - Always `--precheck` PNGs of every shot via read_file before full render.
 
+Optional support: [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
+
 ## Updates & Feedback (Optional)
 
 - **Weekly update check (read-only):** At most every 7 days, if `~/.config/arsenal/check_updates.py` exists, run `python -B ~/.config/arsenal/check_updates.py --quiet` (zero telemetry, never auto-overwrites; disable with `--disable`).

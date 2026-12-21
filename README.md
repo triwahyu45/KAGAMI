@@ -58,3 +58,7 @@ git clone https://github.com/triwahyu45/KAGAMI.git ~/.claude/skills/KAGAMI
 ## When to Trigger / Search Keywords
 
 `kagami`, `vroid`, `.vroid`, `.vroidcustomitem`, `.vrm`, `threejs vrm`, `vrm bone clamp`, `dolly zoom`, `brushhair`, `uv island`, `web vrm anime`, `cel shader vrm`, `webcodecs mp4`
+
+## Optional support
+
+ARSENAL skills are free and open source under the MIT License. If you'd like to support maintenance, use [Trakteer](https://trakteer.id/triwahyu45) or [Saweria](https://saweria.co/triwahyu45).
