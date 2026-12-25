@@ -27,6 +27,7 @@ Unites **VRoid binary/UV engineering & NINGYO v2.0 MCP automation** with **film 
 - **Live Avatar Runtime (VTube Studio / OBS) & Mixamo Retargeting**: [`references/live-avatar-and-mixamo.md`](references/live-avatar-and-mixamo.md)
 - **Zero-Install Full-Web 60fps Cel-Shaded VRM Rig (WebCodecs MP4)**: [`references/web-anime-vrm-rig.md`](references/web-anime-vrm-rig.md) *(single-HTML `importmap` Three.js + `@pixiv/three-vrm`, warm sepia inverted-hull outlines, 2-tone `MToonMaterial` cel ramp, fixed-substep springs, & direct browser MP4 export; for pure 2D/2.5D Bezier puppets use `STUDIO`)*
 - **Real-Time Face Tracking (ARKit 52), Formant Lip-Sync, Anime Over-Bangs Shading & Static Web Viewer QA**: [`references/realtime-tracking-and-anime-fidelity.md`](references/realtime-tracking-and-anime-fidelity.md) *(local zero-CDN MediaPipe + One-Euro Filter + Privacy Point-Cloud mode, speech-island/formant vowel lip-sync, VBridger fine mouth/cheek mapping, 68%/28% brows-over-bangs anime shading, coupled pendulum physics, & extreme-pose Playwright QA)*
+- **Autonomous Persona Brain & 4GB-VRAM Hybrid Routing**: [`references/autonomous-persona-brain.md`](references/autonomous-persona-brain.md) *(4GB VRAM local `num_ctx <= 4096` + multi-key cloud LLM/VLM failover, persona memory & emotion state machine, throttled vision commentary, and live TTS → viseme → VTube Studio / Web VRM / OBS bridge)*
 ---
 
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
