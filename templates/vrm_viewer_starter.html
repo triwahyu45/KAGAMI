@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>KAGAMI VRM Starter</title>
+<style>html,body{margin:0;height:100%;background:#0e141c;overflow:hidden}</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/",
+  "@pixiv/three-vrm":"https://unpkg.com/@pixiv/three-vrm@3.2.0/lib/three-vrm.module.js"
+}}
+</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm";
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.1, 20);
+camera.position.set(0, 1.35, 2.2);
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.append(renderer.domElement);
+
+scene.add(new THREE.DirectionalLight(0xffffff, 1.6)).position.set(1.5, 2.5, 2);
+scene.add(new THREE.AmbientLight(0x88aaff, 0.6));
+
+let currentVrm = null;
+const loader = new GLTFLoader();
+loader.register((parser) => new VRMLoaderPlugin(parser));
+loader.load("./model.vrm", (gltf) => {
+  const vrm = gltf.userData.vrm;
+  VRMUtils.removeUnnecessaryVertices(gltf.scene);
+  VRMUtils.rotateVRM0(vrm);
+  currentVrm = vrm;
+  scene.add(vrm.scene);
+});
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1.25, 0);
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  if (currentVrm) {
+    currentVrm.expressionManager?.setValue("happy", 0.35 + Math.sin(clock.elapsedTime) * 0.15);
+    currentVrm.update(dt);
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
