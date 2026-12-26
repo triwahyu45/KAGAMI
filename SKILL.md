@@ -1,6 +1,6 @@
 ---
 name: kagami
-description: "PRIMARY VRoid Studio (.vroid) & VRM 3D Character/VTuber Rig suite (Protobuf/UV/BrushHair, NINGYO v2.0 MCP, Three.js 60fps cel-shaded VRM 0.0/1.0 rigs, WebCodecs MP4, VTube Studio/OBS). NOT for 3D props/environments (kura) or TTS/loudness (sonic)."
+description: "PRIMARY VRoid Studio (.vroid) & VRM 3D Character/VTuber Rig suite (Protobuf/UV/BrushHair, NINGYO v2.0 MCP, Three.js 60fps cel-shaded VRM 0.0/1.0 rigs, WebCodecs MP4, VTube Studio/OBS). Use when editing .vroid avatars, rigging VRM characters, or building VTuber/Three.js VRM scenes. NOT for 3D props/environments (kura) or TTS/loudness (sonic)."
 license: MIT
 compatibility: Windows/Cross-platform, Three.js / @pixiv/three-vrm, VRoid Studio (.vroid)
 ---
@@ -20,6 +20,7 @@ Unites **VRoid binary/UV engineering & NINGYO v2.0 MCP automation** with **film 
 ---
 
 ## Sub-Modules
+- **Golden Starter**: [`templates/vrm_viewer_starter.html`](templates/vrm_viewer_starter.html) (single-HTML Three.js VRM 0.0/1.0 cel-shaded viewer starter).
 
 - **VRoid Protobuf & UV Schemas**: [`references/vroid-protobuf-and-uv.md`](references/vroid-protobuf-and-uv.md)
 - **Close-Up Visual Audit & Overlay**: [`references/vroid-closeup-audit.md`](references/vroid-closeup-audit.md)
@@ -29,6 +30,25 @@ Unites **VRoid binary/UV engineering & NINGYO v2.0 MCP automation** with **film 
 - **Real-Time Face Tracking (ARKit 52), Formant Lip-Sync, Anime Over-Bangs Shading & Static Web Viewer QA**: [`references/realtime-tracking-and-anime-fidelity.md`](references/realtime-tracking-and-anime-fidelity.md) *(local zero-CDN MediaPipe + One-Euro Filter + Privacy Point-Cloud mode, speech-island/formant vowel lip-sync, VBridger fine mouth/cheek mapping, 68%/28% brows-over-bangs anime shading, coupled pendulum physics, & extreme-pose Playwright QA)*
 - **Autonomous Persona Brain & 4GB-VRAM Hybrid Routing**: [`references/autonomous-persona-brain.md`](references/autonomous-persona-brain.md) *(4GB VRAM local `num_ctx <= 4096` + multi-key cloud LLM/VLM failover, persona memory & emotion state machine, throttled vision commentary, and live TTS → viseme → VTube Studio / Web VRM / OBS bridge)*
 ---
+
+## Quick Workflow
+
+1. Check VRM spec/bones offline via `python -B scripts/vrm_check.py avatar.vrm --strict --json` (and probe NINGYO MCP if live VRoid editing is requested).
+2. Copy [`templates/vrm_viewer_starter.html`](templates/vrm_viewer_starter.html) or edit the `.vroid` scene with 3-pillar PBR/Fresnel/eye-level realism.
+3. Run `lockFeetToGround` before arm IK, capture multi-angle close-ups (`--precheck`), and inspect visually.
+4. Fix polarity/clipping defects and re-verify before final export.
+
+## Top Pitfalls
+
+- **Inverted knees/elbows:** Mixing VRM 0.0 and 1.0 bone polarity flips joint direction; always verify with `vrm_check.py`.
+- **IK running before `lockFeetToGround`:** Shifts seated actors and floats hands/props; ground first, then IK.
+- **Flat materials or raw `ConeGeometry` light shafts:** Use roughness/noise variation and Fresnel GLSL fade instead.
+- **Dynamic prop meshes vanishing:** Set `frustumCulled = false` and recompute bounding spheres after vertex updates.
+
+## Example Prompt → Output
+
+- *Prompt:* "Audit `mascot.vrm` and preview it in a clean cel-shaded web viewer."
+- *Output:* `vrm_check.py --strict --json` verdict + copied `vrm_viewer_starter.html` + inspected close-up screenshots with zero inverted joints.
 
 ## Mandatory Self-Audit & Revise-Before-Delivery Gate
 
