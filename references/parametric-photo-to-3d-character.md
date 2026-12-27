@@ -1,0 +1,32 @@
+# Parametric Photo-to-3D Character & Strand-Hair Pipeline (Open-Source)
+
+Curated Apache-2.0 / MIT toolchain for turning reference photos or AI-generated `.GLB` busts into parametric 3D heads/bodies with dense tracking and production strand-hair grooms — runnable on **RTX 3050 4 GB + RAM** or **Google Colab**.
+
+---
+
+## 1. Verified Ecosystem Stack (`2026-12-28`)
+
+| Tool | License / Source | Key Capability | Role in Pipeline |
+| :--- | :--- | :--- | :--- |
+| **`google/GNM`** | Apache-2.0 · [GitHub](https://github.com/google/GNM) *(10.5k★)* | Parametric 3DMM ecosystem (**GNM Head**, **GNM Body** preview w/ hands, **GNM Prediction** monocular fitting) | Photo(s) → clean parametric 3D human head/body mesh |
+| **`google/glr-v4`** | Apache-2.0 · [HuggingFace](https://huggingface.co/google/glr-v4) *(ungated, 123k dl)* | ViT regressor predicting **729 dense 2D landmarks** (663 face + 66 tongue) + uncertainty (`448×448` ROI, TFLite fp32; `GLR-Small` **~33 MB** CPU-ready) | High-density tracking & GNM v4.0 3D fitting input |
+| **`vibegameengine/mesh-2-hair`** | MIT · [GitHub](https://github.com/vibegameengine/mesh-2-hair) *(602★)* | Single-mesh `.GLB` portrait → watertight head + multi-zone 3D strand hair/facial hair groom, WebGPU FTL-XPBD physics, Blender-style Hair Curves sculpting | Fixes plastic/fused AI hair; exports **Ogawa Alembic `.abc`** for Blender 4.3+ / UE5 |
+| **`azakhary/humanoit`** | MIT · [GitHub](https://github.com/azakhary/humanoit) *(8.2k★)* | Browser Three.js 3D character editor (Node 22+): sculpting, strand hair, garments, animation, `.GLB`/`.OBJ` export | Zero-Blender interactive sculpting & wardrobe prototyping |
+
+---
+
+## 2. Recommended Workflow (Photo → Rigged `.GLB` / Blender)
+
+1. **Capture Clean Inputs:** shoot balanced-lighting references across **~6 angles** (front, left/right 45°, left/right profile, slight upward/downward) to minimize back-head hallucination.
+2. **Dense Landmarks + Parametric Fit:** run **`GLR-Small`** (`glr_head_small_v4_0`, CPU/TFLite, `expansion_factor: 0.2`) to extract 729 landmarks + uncertainty → feed into **`GNM Prediction`** for monocular 3D head/body fitting.
+3. **Hair Groom Rescue:** export the bare/chroma-keyed bust `.GLB` → run **`mesh-2-hair`** to build multi-zone cranial locks & facial hair → export **Ogawa `.abc`** straight into Blender 4.3+/5.x (or keep in WebGPU for real-time).
+4. **Handoff:**
+   - **VRM / VTuber / Three.js anime rig:** convert/retarget via `KAGAMI` (`vrm_check.py --strict --json`, `lockFeetToGround` first).
+   - **Photoreal PBR / cinema shorts:** shade & light in `ATELIER` (`STUDIO-BENCH` + `AgX`).
+
+---
+
+## 3. Low-VRAM & Colab Practical Notes
+- **Local laptop (RTX 3050 4 GB, 16–20 GB RAM):** `GLR-Small` (~33 MB TFLite) runs smoothly on CPU; browser `mesh-2-hair` / `humanoit` run locally with WebGPU/Three.js.
+- **Colab offloading (`NOVA`):** for heavy multi-view fitting or full renders, cache Python dependencies on **Google Drive** so each session skips full reinstalls (total end-to-end demo render typically well under 1 hour depending on connection).
+- **License boundary:** all four tools above are permissive (`Apache-2.0` / `MIT`), unlike many proprietary avatar SDKs — always verify downstream texture/reference-photo rights before commercial shipping.
