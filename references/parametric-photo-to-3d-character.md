@@ -12,10 +12,20 @@ Curated Apache-2.0 / MIT toolchain for turning reference photos or AI-generated 
 | **`google/glr-v4`** | Apache-2.0 · [HuggingFace](https://huggingface.co/google/glr-v4) *(ungated, 123k dl)* | ViT regressor predicting **729 dense 2D landmarks** (663 face + 66 tongue) + uncertainty (`448×448` ROI, TFLite fp32; `GLR-Small` **~33 MB** CPU-ready) | High-density tracking & GNM v4.0 3D fitting input |
 | **`vibegameengine/mesh-2-hair`** | MIT · [GitHub](https://github.com/vibegameengine/mesh-2-hair) *(602★)* | Single-mesh `.GLB` portrait → watertight head + multi-zone 3D strand hair/facial hair groom, WebGPU FTL-XPBD physics, Blender-style Hair Curves sculpting | Fixes plastic/fused AI hair; exports **Ogawa Alembic `.abc`** for Blender 4.3+ / UE5 |
 | **`azakhary/humanoit`** | MIT · [GitHub](https://github.com/azakhary/humanoit) *(8.2k★)* | Browser Three.js 3D character editor (Node 22+): sculpting, strand hair, garments, animation, `.GLB`/`.OBJ` export | Zero-Blender interactive sculpting & wardrobe prototyping |
+| **`zhojyu/nedo`** | Apache-2.0 · [GitHub](https://github.com/zhojyu/nedo) *(2.7k★)* | **Neural Deformable Optimizer (NeDO)** — self-supervised neural cloth/deformable solver (`SolverNeDO` / Newton integration, pretrained `.pt`, Linux CUDA 12) | Fast realistic multi-layer cloth/garment motion without heavy offline FEM sim |
 
 ---
 
-## 2. Recommended Workflow (Photo → Rigged `.GLB` / Blender)
+## 2. Seamless $C^\infty$ Looping 3D Character Showcase Architecture
+Verified production combo (*GNM v4 + `mesh-2-hair` + `NeDO` + `Remotion` + `Three.js`*):
+- **Body & Face:** `88`-joint rigged cast + `24` OpenXR facial shapes from `GNM v4`.
+- **Hair Shading:** continuous 3D hair strands from `mesh-2-hair` rendered with **WebGL2 Kajiya-Kay / Marschner** anisotropic shading.
+- **Cloth & Curtain Physics:** two-layer neural cloth / draped fabric motion driven by **`NeDO`** (note: tested on Linux + NVIDIA CUDA 12 — use **Colab/`NOVA`** when running on Windows/4 GB VRAM laptops).
+- **Deterministic Seamless Loop:** render with **`Remotion` + `Three.js`** using a **synced figure-8 ping-pong loop (`frame 0 === frame N`)** so camera, hair, cloth, and pose return seamlessly with zero jump cut.
+
+---
+
+## 3. Recommended Workflow (Photo → Rigged `.GLB` / Blender)
 
 1. **Capture Clean Inputs:** shoot balanced-lighting references across **~6 angles** (front, left/right 45°, left/right profile, slight upward/downward) to minimize back-head hallucination.
 2. **Dense Landmarks + Parametric Fit:** run **`GLR-Small`** (`glr_head_small_v4_0`, CPU/TFLite, `expansion_factor: 0.2`) to extract 729 landmarks + uncertainty → feed into **`GNM Prediction`** for monocular 3D head/body fitting.
@@ -26,7 +36,7 @@ Curated Apache-2.0 / MIT toolchain for turning reference photos or AI-generated 
 
 ---
 
-## 3. Low-VRAM & Colab Practical Notes
+## 4. Low-VRAM & Colab Practical Notes
 - **Local laptop (RTX 3050 4 GB, 16–20 GB RAM):** `GLR-Small` (~33 MB TFLite) runs smoothly on CPU; browser `mesh-2-hair` / `humanoit` run locally with WebGPU/Three.js.
-- **Colab offloading (`NOVA`):** for heavy multi-view fitting or full renders, cache Python dependencies on **Google Drive** so each session skips full reinstalls (total end-to-end demo render typically well under 1 hour depending on connection).
-- **License boundary:** all four tools above are permissive (`Apache-2.0` / `MIT`), unlike many proprietary avatar SDKs — always verify downstream texture/reference-photo rights before commercial shipping.
+- **Colab offloading (`NOVA`):** run `NeDO` (CUDA 12 Linux) and heavy multi-view `GNM` fitting on Colab; cache Python dependencies on **Google Drive** so each session skips full reinstalls (total end-to-end demo render typically well under 1 hour depending on connection).
+- **License boundary:** all five tools above are permissive (`Apache-2.0` / `MIT`), unlike many proprietary avatar SDKs — always verify downstream texture/reference-photo rights before commercial shipping.
