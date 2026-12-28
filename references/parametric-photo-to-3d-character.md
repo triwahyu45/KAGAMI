@@ -16,12 +16,12 @@ Curated Apache-2.0 / MIT toolchain for turning reference photos or AI-generated 
 
 ---
 
-## 2. Seamless $C^\infty$ Looping 3D Character Showcase Architecture
+## 2. Seamless Looping 3D Character Showcase Architecture
 Verified production combo (*GNM v4 + `mesh-2-hair` + `NeDO` + `Remotion` + `Three.js`*):
 - **Body & Face:** `88`-joint rigged cast + `24` OpenXR facial shapes from `GNM v4`.
 - **Hair Shading:** continuous 3D hair strands from `mesh-2-hair` rendered with **WebGL2 Kajiya-Kay / Marschner** anisotropic shading.
 - **Cloth & Curtain Physics:** two-layer neural cloth / draped fabric motion driven by **`NeDO`** (note: tested on Linux + NVIDIA CUDA 12 — use **Colab/`NOVA`** when running on Windows/4 GB VRAM laptops).
-- **Deterministic Seamless Loop:** render with **`Remotion` + `Three.js`** using a **synced figure-8 ping-pong loop (`frame 0 === frame N`)** so camera, hair, cloth, and pose return seamlessly with zero jump cut.
+- **Deterministic Loop Check:** render with **`Remotion` + `Three.js`** using a **synced figure-8 ping-pong loop (`frame 0 === frame N`)**. Matching endpoints only guarantees $C^0$ positional closure — inspect seam velocity (no kink/reversal pop) and warm-up/crossfade hair or cloth simulation state before claiming a seamless loop.
 
 ---
 
