@@ -20,7 +20,7 @@ Unites **VRoid binary/UV engineering & NINGYO v2.0 MCP automation** with **film 
 ---
 
 ## Sub-Modules
-- **Golden Starter**: [`templates/vrm_viewer_starter.html`](templates/vrm_viewer_starter.html) (single-HTML Three.js VRM 0.0/1.0 cel-shaded viewer starter).
+- **Golden Starter**: [`templates/vrm_viewer_starter.html`](templates/vrm_viewer_starter.html) (single-HTML Three.js VRM 0.0/1.0 cel-shaded viewer starter) · Low-token custom game character preset engine [`scripts/apply_preset.py`](scripts/apply_preset.py) + [`assets/presets/catalog.json`](assets/presets/catalog.json) (`character@1`: `name`, `role`, `hair_color`, `outfit_color`, `eye_color`).
 
 - **VRoid Protobuf & UV Schemas**: [`references/vroid-protobuf-and-uv.md`](references/vroid-protobuf-and-uv.md)
 - **Close-Up Visual Audit & Overlay**: [`references/vroid-closeup-audit.md`](references/vroid-closeup-audit.md)

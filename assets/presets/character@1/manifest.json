@@ -1,0 +1,15 @@
+{
+  "id": "character@1",
+  "title": "Customizable Game Character Spec & Rig Preview",
+  "engine": "svg-html-spec",
+  "template": "template.html",
+  "output": "index.html",
+  "viewport": { "width": 960, "height": 720 },
+  "params": {
+    "name": { "type": "string", "default": "AURA-01", "min_length": 1, "max_length": 24 },
+    "role": { "type": "enum", "default": "pilot", "choices": ["pilot", "mage", "scout", "cyber"] },
+    "hair_color": { "type": "hex_color", "default": "#2563eb" },
+    "outfit_color": { "type": "hex_color", "default": "#1f2937" },
+    "eye_color": { "type": "hex_color", "default": "#22d3ee" }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "presets": [
+    {
+      "id": "character@1",
+      "title": "Customizable Game Character Spec & Rig Preview",
+      "tags": ["game", "character", "avatar", "svg", "vrm", "custom"],
+      "when": "Parameterize a stylized character sheet (spec JSON + live SVG portrait card).",
+      "knobs": ["name", "role", "hair_color", "outfit_color", "eye_color"],
+      "path": "assets/presets/character@1"
+    }
+  ]
+}

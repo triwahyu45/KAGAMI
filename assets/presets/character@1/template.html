@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{NAME}} — {{ROLE}}</title>
+  <style>
+    :root { --hair:{{HAIR_COLOR}}; --outfit:{{OUTFIT_COLOR}}; --eye:{{EYE_COLOR}}; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { width:960px; height:720px; overflow:hidden; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; background:#0d1117; color:#f3f4f6; font-family:Inter,system-ui,sans-serif; padding:48px; gap:36px; }
+    .stage { height:100%; display:grid; place-items:center; background:radial-gradient(circle at 50% 42%,rgba(255,255,255,.08),transparent 62%),#161b22; border:1px solid rgba(255,255,255,.1); border-radius:24px; }
+    .meta h1 { font-size:52px; font-weight:900; letter-spacing:-.03em; margin-bottom:10px; }
+    .role { display:inline-block; padding:6px 14px; border-radius:99px; background:var(--outfit); border:1px solid var(--eye); color:#fff; font-size:14px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; margin-bottom:28px; }
+    .swatches { display:grid; gap:14px; }
+    .sw { display:flex; align-items:center; gap:14px; font-size:15px; color:#cbd5e1; }
+    .dot { width:26px; height:26px; border-radius:8px; border:1px solid rgba(255,255,255,.25); }
+    .gear { display:none; }
+    [data-role="pilot"] .g-pilot,
+    [data-role="mage"] .g-mage,
+    [data-role="scout"] .g-scout,
+    [data-role="cyber"] .g-cyber { display:block; }
+  </style>
+</head>
+<body data-role="{{ROLE}}">
+  <div class="stage">
+    <svg viewBox="0 0 360 440" width="320" height="390" role="img" aria-label="{{NAME}}">
+      <ellipse cx="180" cy="408" rx="88" ry="16" fill="rgba(0,0,0,.45)" />
+      <!-- Back Hair -->
+      <path d="M98 158c0-66 36-112 82-112s82 46 82 112v98c0 18-16 32-34 32h-96c-18 0-34-14-34-32v-98z" fill="var(--hair)" />
+      <!-- Body / Outfit -->
+      <path d="M108 400l18-120c4-18 22-30 42-30h24c20 0 38 12 42 30l18 120H108z" fill="var(--outfit)" />
+      <path d="M150 250l30 56 30-56" fill="none" stroke="var(--eye)" stroke-width="6" stroke-linejoin="round" />
+      <!-- Neck & Face -->
+      <rect x="160" y="218" width="40" height="40" rx="14" fill="#f1cbb0" />
+      <path d="M118 152c0-38 28-68 62-68s62 30 62 68c0 46-24 84-62 84s-62-38-62-84z" fill="#f5d5be" />
+      <!-- Eyes -->
+      <ellipse cx="152" cy="166" rx="12" ry="14" fill="#111827" />
+      <ellipse cx="208" cy="166" rx="12" ry="14" fill="#111827" />
+      <circle cx="152" cy="169" r="7" fill="var(--eye)" />
+      <circle cx="208" cy="169" r="7" fill="var(--eye)" />
+      <circle cx="156" cy="162" r="3" fill="#fff" />
+      <circle cx="212" cy="162" r="3" fill="#fff" />
+      <path d="M168 202q12 9 24 0" fill="none" stroke="#9a6144" stroke-width="3" stroke-linecap="round" />
+      <!-- Bangs -->
+      <path d="M106 146c10-50 40-82 74-82s64 32 74 82l-18-10-16 20-20-26-20 28-20-28-20 26-16-20z" fill="var(--hair)" />
+      <!-- Role Gear -->
+      <g class="gear g-pilot">
+        <path d="M102 120c14-48 44-72 78-72s64 24 78 72" fill="none" stroke="#e2e8f0" stroke-width="10" />
+        <rect x="122" y="102" width="116" height="24" rx="12" fill="#0f172a" stroke="var(--eye)" stroke-width="3" />
+      </g>
+      <g class="gear g-mage">
+        <path d="M84 118h192l-96-96z" fill="var(--outfit)" stroke="var(--eye)" stroke-width="3" />
+        <rect x="116" y="104" width="128" height="14" rx="7" fill="var(--eye)" />
+      </g>
+      <g class="gear g-scout">
+        <path d="M110 118c18-46 122-46 140 0z" fill="var(--outfit)" />
+        <path d="M236 116l46 22-46 4z" fill="var(--eye)" />
+      </g>
+      <g class="gear g-cyber">
+        <rect x="122" y="150" width="116" height="32" rx="12" fill="rgba(15,23,42,.55)" stroke="var(--eye)" stroke-width="4" />
+        <circle cx="96" cy="176" r="14" fill="var(--outfit)" stroke="var(--eye)" stroke-width="4" />
+        <circle cx="264" cy="176" r="14" fill="var(--outfit)" stroke="var(--eye)" stroke-width="4" />
+      </g>
+    </svg>
+  </div>
+  <section class="meta">
+    <h1>{{NAME}}</h1>
+    <div class="role">{{ROLE}}</div>
+    <div class="swatches">
+      <div class="sw"><span class="dot" style="background:var(--hair)"></span><span>Hair · {{HAIR_COLOR}}</span></div>
+      <div class="sw"><span class="dot" style="background:var(--outfit)"></span><span>Outfit · {{OUTFIT_COLOR}}</span></div>
+      <div class="sw"><span class="dot" style="background:var(--eye)"></span><span>Accent / Eyes · {{EYE_COLOR}}</span></div>
+    </div>
+  </section>
+</body>
+</html>
