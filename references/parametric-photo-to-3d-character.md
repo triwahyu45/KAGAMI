@@ -40,3 +40,23 @@ Verified production combo (*GNM v4 + `mesh-2-hair` + `NeDO` + `Remotion` + `Thre
 - **Local laptop (RTX 3050 4 GB, 16–20 GB RAM):** `GLR-Small` (~33 MB TFLite) runs smoothly on CPU; browser `mesh-2-hair` / `humanoit` run locally with WebGPU/Three.js.
 - **Colab offloading (`NOVA`):** run `NeDO` (CUDA 12 Linux) and heavy multi-view `GNM` fitting on Colab; cache Python dependencies on **Google Drive** so each session skips full reinstalls (total end-to-end demo render typically well under 1 hour depending on connection).
 - **License boundary:** all five tools above are permissive (`Apache-2.0` / `MIT`), unlike many proprietary avatar SDKs — always verify downstream texture/reference-photo rights before commercial shipping.
+
+---
+
+## 5. 10-Step Real-Time 3D Character Realism Ladder (Browser / Three.js)
+Upgrade a bare character mesh **one toggle at a time** (verified on `@arieladhidevara` / *thejawara.com* mobile-browser breakdown — never ask vaguely *"make it realistic"*):
+
+| Step | Technique | Why It Matters |
+| :-: | :--- | :--- |
+| `01` | **Wireframe Overlay** | Inspect topology & triangle budget (e.g. `~30K` tris) before skinning |
+| `02` | **Linear Blend Skinning (`LBS`)** | Smooth bone-weight deformation across torso & limbs |
+| `03` | **Two-Bone IK** | Grounded ankle/foot contact & natural knee/elbow bends |
+| `04` | **UV Checker** | Catch stretching/distortion *before* painting any texture |
+| `05` | **Tangent-Space Normals** | Embossed shirt folds & seam relief with zero extra triangles |
+| `06` | **GGX Roughness** | Separate glossy skin/leather sheen from matte fabric |
+| `07` | **Facial Blendshapes** | Expressive morph targets (frown → grin, blinks, visemes) |
+| `08` | **Three-Point Lighting** | Shape facial planes cleanly with **Key · Fill · Rim** |
+| `09` | **PCF Shadow Mapping** | Soften grounded contact shadows under boots/feet |
+| `10` | **Depth of Field (`DoF`)** | Keep the hero face sharp while softly blurring the background |
+
+*Tip:* pair with `PRISM`'s `procedural-3d-nature-and-wipe.md` §3 for the surrounding 12-technique urban scene + split-wipe showcase pattern.
