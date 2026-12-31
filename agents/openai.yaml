@@ -1,0 +1,4 @@
+interface:
+  display_name: "KAGAMI"
+  short_description: "Build VRoid avatars and inspect VRM rigs and metadata."
+  brand_color: "#8B5CF6"
