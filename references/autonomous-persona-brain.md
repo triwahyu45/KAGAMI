@@ -6,14 +6,14 @@ Reusable architecture for building an always-on 3D/2D AI character companion or 
 
 ## 1. 4GB-VRAM Local + Cloud LLM/VLM Routing Loop
 
-On a 4 GB laptop GPU, keep only **one small quantized model** hot in VRAM at a time (`num_ctx: 4096`) and route heavy reasoning, multi-step tool calling, and high-res vision to cloud OpenAI-compatible lanes behind a local failover proxy.
+On a 4 GB laptop GPU, keep only **one small quantized model** hot in VRAM at a time (`num_ctx: 4096`) and route heavy reasoning, multi-step tool calling, and high-res vision to an official cloud OpenAI-compatible API (**1 official API key per provider** — no multi-key pooling).
 
 | Lane / Role | Target Hardware / Endpoint | Typical Constraints & Routing Rule |
 | :--- | :--- | :--- |
 | **Local Fast Chat / Offline Fallback** | 4 GB VRAM GPU (e.g., `3B–4B` quantized model via Ollama/llama.cpp) | Keep `num_ctx <= 4096` so 100% of layers fit in VRAM (~2.4 GB); zero network cost |
 | **Local Background CPU Planner** | System RAM + CPU offload (optional `7B–8B` quantized) | Non-blocking background reflection only; never stall live voice replies |
-| **Cloud VL / Reasoning Lane** | OpenAI-compatible endpoint (`$LLM_API_KEY` pool via local proxy) | Route screenshots, complex tool calls, and long context here; **avoid silent hidden failover during benchmarks** |
-| **Multi-Key Failover Proxy** | Localhost HTTP proxy (`http://127.0.0.1:<port>/v1`) | Round-robin keys, enforce per-request timeout, detect HTTP `404`/`429`/timeout, and switch immediately instead of hanging in retry loops |
+| **Cloud VL / Reasoning Lane** | Official OpenAI-compatible endpoint (`$LLM_API_KEY`, 1 key per provider) | Route screenshots, complex tool calls, and long context here; **avoid silent hidden failover during benchmarks** |
+| **Ordered Provider Fallback** | App-level fallback list across distinct providers / local model | Enforce per-request timeout, detect HTTP `404`/`429`/timeout, and fall back to a secondary provider or local model instead of hanging or rotating multiple keys for the same API |
 
 ### Routing Rules (Learned from Real Runs)
 - **Check live catalog health before pinning a model:** Cloud endpoints periodically deprecate or stall specific models (`404` or timeout). Keep a small ordered fallback list per role (`vision`, `chat`, `reasoning`).
