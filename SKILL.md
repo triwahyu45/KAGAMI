@@ -15,7 +15,7 @@ Unites **VRoid binary/UV engineering & NINGYO v2.0 MCP automation** with **film 
 
 - **Plugin Architecture**: `VroidStudioMcp.dll` + `NingyoExtensions.dll` (`127.0.0.1:17891/mcp`) adds 15 tools (`export_vrm` v2 with optimization flags, `undo`, `redo`, `body_metrics`, `look_get`/`look_set`, `accessory_list`/`add`/`remove`/`params`, `expressions_list`/`expression_set`, `texture_list`/`texture_export_layer`/`texture_import_layer`, `photobooth`) plus `CameraRebindPatch`.
 - **Headless by default.** Check whether VRoid is already running and whether NINGYO responds at the local endpoint above. Never launch or restart the GUI just to test MCP. If offline, continue with file-based checks where possible and report which live operations need VRoid.
-- **Interactive work and deployment.** Only launch VRoid visibly when the user requests or approves it. Use `scripts/ningyo_launcher.py launch` (`steam.exe -applaunch 1486350`) for an interactive window. For an authorized deployment, use `NINGYO/scripts/build.ps1 -DeployToVroid` after confirming that VRoid Studio is closed.
+- **Interactive work and deployment.** Only launch VRoid visibly when the user requests or approves it. Use `"C:\Program Files (x86)\Steam\steam.exe" -applaunch 1486350` for an interactive window. For an authorized deployment, use `NINGYO/scripts/build.ps1 -DeployToVroid` after confirming that VRoid Studio is closed.
 
 ---
 

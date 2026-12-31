@@ -40,7 +40,7 @@
       "id": 6,
       "type": "task",
       "prompt": "Sebutkan cara meluncurkan VRoid Studio secara visible untuk NINGYO MCP serta tujuan clamp tulang VRM 0.0 vs 1.0 di KAGAMI.",
-      "expected_output": "Meluncurkan VRoid visibly via scripts/ningyo_launcher.py launch (steam.exe -applaunch 1486350) agar MainWindowHandle tetap interaktif dan plugin NINGYO (127.0.0.1:17891/mcp) aktif, serta menerapkan batas rotasi tulang anatomi VRM 0.0/1.0 supaya lutut dan siku karakter tidak menekuk terbalik."
+      "expected_output": "Meluncurkan VRoid visibly via \"C:\\Program Files (x86)\\Steam\\steam.exe\" -applaunch 1486350 agar MainWindowHandle tetap interaktif dan plugin NINGYO (127.0.0.1:17891/mcp) aktif, serta menerapkan batas rotasi tulang anatomi VRM 0.0/1.0 supaya lutut dan siku karakter tidak menekuk terbalik."
     }
   ]
 }
